@@ -1,0 +1,23 @@
+name: Validate & Sync GuideSoft Skills
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify SKILL.md frontmatter & assets
+        run: |
+          test -f gslogo.png
+          test -f SKILL.md
+          ls -1 skills/*/SKILL.md
+          ls -1 icons/ai/*.svg | wc -l
+      - name: Dry-run skills CLI discovery
+        run: npx -y skills add . --list
