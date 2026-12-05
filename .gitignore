@@ -1,0 +1,22 @@
+# GuideSoft Safe Gitignore
+node_modules/
+.next/
+dist/
+build/
+out/
+target/
+__pycache__/
+.venv/
+venv/
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+*.zip
+*.tar.gz
+*.tgz
+*.dmg
